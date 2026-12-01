@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Environmental Engineering Laboratory Dashboard · PSG iTech</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--tx:#1b2824;--mu:#63726c;--bd:#dce2dd;--ac:#1f7a5c;--ok:#1f7a5c;--wa:#c98a14;--er:#c2452d;--gr:#8a9690;--dr:#8f2a1a;--bl:#2a6f97;--gl:#e4f2ec;--gc:31,122,92;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111715;--card:#1a2320;--tx:#e6ece8;--mu:#93a29b;--bd:#2b3733;--ac:#4cc29a;--ok:#4cc29a;--wa:#e2a93a;--er:#e8735c;--gr:#7a8982;--dr:#ff8f7a;--bl:#6db3dd;--gl:#1f3b31;--gc:76,194,154;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:22px 16px 44px}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+h1{font-size:23px;margin:0}.sub{color:var(--mu);font-size:13px;margin-top:2px}
+button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.g{display:grid;gap:12px}.k{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.c2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));margin-top:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;min-width:0}
+.kv{font-size:25px;font-weight:700}.go{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;text-decoration:none;color:var(--ac);font-weight:600;font-size:14px;border-color:var(--ac)}.go{background:var(--gl);animation:glow 2.4s ease-in-out infinite}.go:hover{filter:brightness(.96)}@keyframes glow{0%,100%{box-shadow:0 0 8px 1px rgba(var(--gc),.25)}50%{box-shadow:0 0 0 3px rgba(var(--gc),.12),0 0 18px 4px rgba(var(--gc),.42)}}@media(prefers-reduced-motion:reduce){.go{animation:none;box-shadow:0 0 12px 2px rgba(var(--gc),.3)}}.kv.sm{font-size:17px;line-height:1.35}.kl{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.ks{color:var(--mu);font-size:12px}
+h2{font-size:14.5px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:86px 1fr 90px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}.row.s{grid-template-columns:150px 1fr 90px}
+.bar{height:14px;background:var(--bd);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%}
+.row span:last-child{text-align:right;color:var(--mu)}.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-size:12px;background:var(--card);position:sticky;top:0}td.r,th.r{text-align:right}
+.p{padding:2px 9px;border-radius:999px;font-size:11.5px;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;font-size:12.5px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}input,select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font:inherit}input{flex:1;min-width:170px}
+.sec{margin-top:12px}.msg{padding:16px;border:1px dashed var(--bd);border-radius:12px;color:var(--mu);text-align:center}.msg.no{color:var(--er);border-color:var(--er)}
+.note{font-size:12px;color:var(--mu);margin-top:18px}
+.el{columns:3 260px;column-gap:24px;margin:0;padding-left:28px;font-size:14px}.el li{break-inside:avoid;padding:2px 0}a{color:var(--ac)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}.cr.big{width:74px;height:74px;font-size:12.5px}.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px}.it{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;padding:6px 4px}.cr{width:36px;height:36px;border:2px solid;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+@media print{button,.ctl{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style></head><body><div class="w">
+<header><div><h1>Environmental Engineering Laboratory Dashboard</h1>
+<div class="sub">Department of Civil Engineering · PSG Institute of Technology and Applied Research, Coimbatore</div>
+<div class="sub" id="up">Loading live data…</div></div><button onclick="window.print()">Print / Save as PDF</button></header>
+<div id="body"></div>
+<div class="note">Source: EE Lab equipment register (Google Sheets), refreshed every time this page is opened.</div>
+</div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbywxTjaqdLJtz--rDjOMrbcTCzqU0ILKZdgrA42v3MqsJYmWffdeS8ILK1eD71mW0mt/exec";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const lk=n=>"₹"+(n/1e5).toFixed(2)+" L";
+const sum=a=>a.reduce((s,x)=>s+(x.cost||0),0);
+const COL={"In regular use":"var(--ok)","Calibration due":"var(--wa)","Service due":"var(--er)","Idle (not in use)":"var(--gr)","Not working":"var(--dr)"};
+function circ(l,n,c,b){return'<div class="it"><span>'+esc(l)+'</span><b class="cr'+(b?' big':'')+'" style="color:'+c+';border-color:'+c+'">'+n+'</b></div>'}
+
+function cond(r){if(r.status=="Not Working"||r.status=="Not in Use")return"Not working";if(r.remark=="Not in Use")return"Idle (not in use)";if(r.remark=="Requires Service")return"Service due";if(r.remark=="Requires Calibration")return"Calibration due";return"In regular use"}
+function yr(s){const m=String(s).match(/(\d{2,4})\s*$/);if(!m)return null;let y=+m[1];return y<100?2000+y:y}
+function bars(rows,fmt,cls){const mx=Math.max(1,...rows.map(r=>r.n));return rows.map(r=>'<div class="row '+(cls||"")+'"><span class="nm" title="'+esc(r.l)+'">'+esc(r.l)+'</span><div class="bar"><i style="width:'+(r.n/mx*100)+'%;background:'+(r.c||"var(--ac)")+'"></i></div><span>'+fmt(r.n)+'</span></div>').join("")}
+function by(a,f){const m={};a.forEach(r=>{const k=f(r);if(k)(m[k]=m[k]||[]).push(r)});return m}
+let D=[];
+function ord_(a){const k=s=>{const m=String(s).match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/);if(!m)return 99999999;let y=+m[3];if(y<100)y+=2000;return y*10000+m[2]*100+ +m[1]};return a.map((r,i)=>[k(r.dop),i,r]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])}
+function render(){const all=D,work=all.filter(r=>r.status=="Working").length,due=all.filter(r=>/Requires/.test(r.remark)).length;
+ const fyNow=(()=>{const d=new Date(),y=d.getMonth()>=5?d.getFullYear():d.getFullYear()-1;return y+"-"+y+1})();
+ const cy=by(all,r=>yr(r.dop)),yrs=Object.keys(cy).sort().map(y=>({l:y,n:sum(cy[y])}));
+ const cc=by(all,cond),cnd=Object.keys(COL).filter(k=>cc[k]).map(k=>({l:k,n:cc[k].length,c:COL[k]}));
+   const nw=all.filter(r=>{const y=yr(r.dop);return y&&y>=new Date().getFullYear()-1}).length;
+ const K=[["Location","E5 Block First Floor (207)",""],["Area","218.82 Sq.ms",""],["Equipment items",all.length,"software licences included"],["Total investment",lk(sum(all)),"purchase cost of all items"],["Working",Math.round(work/all.length*100)+"%",work+" of "+all.length+" items"],["Service / calibration due",due,"items flagged in the register"],["Added in last 2 years",nw,"by purchase date"]];
+ $("body").innerHTML='<div class="g k">'+K.map(k=>'<div class="card"><div class="kl">'+esc(k[0])+'</div><div class="kv'+(String(k[1]).length>9?" sm":"")+'">'+esc(k[1])+'</div><div class="ks">'+esc(k[2])+'</div></div>').join("")
+ +'<a class="card go" href="https://ezhilkumar2026.github.io/Environmental-Engineering-Lab-Equipment-Finder/" target="_blank" rel="noopener" title="Open the Equipment Finder"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Click here to Find the Equipment Status</span></a>'
+ +'<a class="card go" href="https://ezhilkumar2026.github.io/Environmental-Engineering-Lab-Chemical-Finder/" target="_blank" rel="noopener" title="Open the Chemical Finder"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Click here to Find the Chemical Status</span></a>'+'</div>'
+ +'<div class="sec card"><h2>Equipment condition</h2><div class="cond">'+Object.keys(COL).map(k=>circ(k,(cc[k]||[]).length,COL[k])).join("")
+ +circ("Last calibration logged",all.filter(r=>r.lastCal).length,"var(--wa)")+circ("Next calibration set",all.filter(r=>r.nextCal).length,"var(--wa)")+circ("Last service logged",all.filter(r=>r.lastSvc).length,"var(--bl)")+'</div></div>'
+ +'<div class="sec card"><h2>Investment by year of purchase</h2><div class="cond">'+yrs.map(y=>circ(y.l,lk(y.n),"var(--ac)",1)).join("")+'</div></div>'
+ +'<div class="sec card"><h2>Equipment List</h2><ol class="el">'+ord_(D).map(r=>'<li>'+esc(r.name)+'</li>').join("")+'</ol></div>';
+ }
+if(API.indexOf("PASTE")==0){$("up").textContent="";$("body").innerHTML='<div class="msg no">The data link has not been set yet. Edit the API line in index.html.</div>'}
+else fetch(API+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d.equipment;$("up").textContent="Live data · refreshed "+new Date(d.updated).toLocaleString();render()})
+.catch(()=>{$("up").textContent="";$("body").innerHTML='<div class="msg no">Unable to load the equipment data right now. Please try again in a moment.</div>'});
+</script></body></html>
